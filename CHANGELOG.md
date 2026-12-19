@@ -2,6 +2,12 @@
 
 本文件记录 `dsh-plugin-zhouyi` 的用户可见变化。版本号遵循 [Semantic Versioning](https://semver.org/)。
 
+## [1.0.5] - 2026-12-20
+
+### Documentation
+
+- 补充更新排查说明：确认安装来源为 npm 注册表，必要时通过页面刷新或插件页「重新检查」触发立即复查。
+
 ## [1.0.4] - 2026-12-20
 
 ### Fixed
