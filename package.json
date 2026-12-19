@@ -1,0 +1,64 @@
+{
+  "name": "dsh-plugin-zhouyi",
+  "version": "1.0.0",
+  "description": "三枚铜钱摇卦，查阅离线白话卦辞与爻辞，并由当前 DSH 模型仅依经文解读。",
+  "license": "MIT",
+  "author": "HarmonicOdyssey",
+  "homepage": "https://github.com/HarmonicOdyssey/zhouyi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HarmonicOdyssey/zhouyi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HarmonicOdyssey/zhouyi/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "zhouyi",
+    "iching",
+    "divination"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "data",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  }
+}
