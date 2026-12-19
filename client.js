@@ -27,7 +27,9 @@ window.__ModuleLoader__.load({
       inflight = fetch(VERSION_ROUTE, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: '{}',
+        // 每次页面加载或客户端模块重新加载都请求 Host 立即复查 npm；
+        // 同一页面内仍复用 cached 一小时的客户端结果。
+        body: JSON.stringify({ refresh: true }),
       })
         .then((response) => (response.ok ? response.json() : null))
         .then((body) => (body !== null && body.ok === true && body.value !== null && typeof body.value === 'object' ? body.value : null))

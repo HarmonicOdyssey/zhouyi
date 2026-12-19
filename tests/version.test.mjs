@@ -97,6 +97,31 @@ test('两个源都失败时标记 failed 并短暂退避，恢复后清除失败
   assert.equal(calls, 3, '恢复时只询问首个成功源');
 });
 
+test('refresh 选项可绕过成功和失败缓存立即复查', async () => {
+  let currentLatest = '1.0.1';
+  let calls = 0;
+  let total = 5000;
+  const service = createVersionService({
+    currentVersion: '1.0.0',
+    now: () => total,
+    urls: ['https://official.invalid/latest'],
+    fetch: async () => {
+      calls += 1;
+      return registryResponse(currentLatest);
+    },
+  });
+  assert.equal((await service.check()).latest, '1.0.1');
+  currentLatest = '1.0.2';
+  total += 10;
+  assert.equal((await service.check()).latest, '1.0.1', '普通读取仍命中缓存');
+  const forced = await service.check({ refresh: true });
+  assert.equal(forced.latest, '1.0.2');
+  assert.equal(forced.updateAvailable, true);
+  assert.equal(forced.checkedAt, total);
+  assert.equal(calls, 2);
+  assert.equal((await service.check()).latest, '1.0.2', '强制刷新会更新随后的一小时缓存');
+});
+
 test('无效或非 2xx 响应不会产生误报更新', async () => {
   const service = createVersionService({
     currentVersion: '1.0.0',
@@ -185,6 +210,33 @@ test('POST 版本路由返回不缓存的 JSON 信封，并能处理内部错误
   assert.equal(failed.ok, false);
   assert.equal(failed.error.code, 'dsh-plugin-zhouyi/version-check-failed');
   assert.match(failed.error.message, /registry exploded/);
+});
+
+test('版本路由把请求体 refresh=true 传给版本服务', async () => {
+  let route;
+  let received;
+  const ctx = {
+    inject(_deps, callback) {
+      callback({
+        get() { return { fetch: { register(value) { route = value; return () => {}; } } }; },
+        effect(mount) { mount(); },
+      });
+    },
+  };
+  registerVersionRoute(ctx, {
+    async check(options) {
+      received = options;
+      return { current: '1.0.0', latest: '1.0.1', updateAvailable: true, ready: true, failed: false, checkedAt: 1 };
+    },
+  });
+  const response = await route.fetch(new Request('http://local/api/dsh-plugin-zhouyi/version', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"refresh":true}',
+  }));
+  assert.equal((await response.json()).ok, true);
+  assert.deepEqual(received, { refresh: true });
+  const cached = await route.fetch(new Request('http://local/api/dsh-plugin-zhouyi/version', { method: 'POST', body: '{}' }));
+  assert.equal((await cached.json()).ok, true);
+  assert.deepEqual(received, { refresh: false });
 });
 
 test('没有 connection 或注入能力时安静跳过版本路由', () => {
