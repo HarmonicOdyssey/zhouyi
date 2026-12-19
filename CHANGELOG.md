@@ -2,6 +2,13 @@
 
 本文件记录 `dsh-plugin-zhouyi` 的用户可见变化。版本号遵循 [Semantic Versioning](https://semver.org/)。
 
+## [1.0.1] - 2026-12-20
+
+### Changed
+
+- 清理发布工作流中 setup-node 的无效输入，移除 CI 警告。
+- 作为首个 GitHub → npm 发布后的更新验证版本，插件功能与 1.0.0 相同。
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
