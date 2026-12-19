@@ -2,6 +2,12 @@
 
 本文件记录 `dsh-plugin-zhouyi` 的用户可见变化。版本号遵循 [Semantic Versioning](https://semver.org/)。
 
+## [1.0.8] - 2026-12-20
+
+### Fixed
+
+- 版本检查沿用已经过实际更新验证的 `/api/dsh-plugin-zhouyi/version` 路由；在 DSH 热更新期间不会因新路径尚未挂载而返回 404。配合页面加载时的强制复查与进程级服务持有者，旧模块挂载的路由也能读取最新安装版本。
+
 ## [1.0.7] - 2026-12-20
 
 ### Documentation

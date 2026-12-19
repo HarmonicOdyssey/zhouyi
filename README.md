@@ -87,7 +87,7 @@ dsh plugin --profile web add dsh-plugin-zhouyi
 
 ## 数据与隐私
 
-- 插件不收集、上传或保存任何用户数据或独立遥测。检查插件新版本时，DSH Host 会向 `registry.npmjs.org`（失败时回退 `registry.npmmirror.com`）发送只包含包名的匿名 GET 请求，读取 `dsh-plugin-zhouyi/latest` 的公开版本号；不发送问题、经文、会话内容或凭据。更新提示的浏览器半侧只向当前 DSH Host 的本地 `/api/dsh-plugin-zhouyi/version-check` 路由发请求。
+- 插件不收集、上传或保存任何用户数据或独立遥测。检查插件新版本时，DSH Host 会向 `registry.npmjs.org`（失败时回退 `registry.npmmirror.com`）发送只包含包名的匿名 GET 请求，读取 `dsh-plugin-zhouyi/latest` 的公开版本号；不发送问题、经文、会话内容或凭据。更新提示的浏览器半侧只向当前 DSH Host 的本地 `/api/dsh-plugin-zhouyi/version` 路由发请求。
 - 除上述版本检查外，插件不发起其他外部网络请求；经文查典完全离线。关停或卸载插件后，版本检查路由与浏览器提示随之移除。
 - 使用 `/zhouyi` 时，摇卦记录、经文与你输入的问题会作为会话消息保存在当前 DSH 会话日志中，并随当前模型的正常请求发送给当前配置的模型提供方；其数据处理适用你现有的 DSH 与提供方设置。
 - 使用工具 `zhouyi_divination` 时，返回的白话文本会进入当前会话的工具调用记录，再由当前会话模型解读。

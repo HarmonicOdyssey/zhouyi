@@ -182,10 +182,10 @@ test('POST 版本路由返回不缓存的 JSON 信封，并能处理内部错误
   registerVersionRoute(ctx, service);
   assert.equal(routes.length, 1);
   assert.equal(routes[0].path, VERSION_ROUTE);
-  assert.equal(VERSION_ROUTE, '/api/dsh-plugin-zhouyi/version-check');
+  assert.equal(VERSION_ROUTE, '/api/dsh-plugin-zhouyi/version');
   assert.deepEqual(routes[0].methods, ['POST']);
   assert.equal(routes[0].requestBody, 'buffered');
-  const response = await routes[0].fetch(new Request('http://local/api/dsh-plugin-zhouyi/version-check', { method: 'POST', body: '{}' }));
+  const response = await routes[0].fetch(new Request('http://local/api/dsh-plugin-zhouyi/version', { method: 'POST', body: '{}' }));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   const body = await response.json();
@@ -229,12 +229,12 @@ test('版本路由把请求体 refresh=true 传给版本服务', async () => {
       return { current: '1.0.0', latest: '1.0.1', updateAvailable: true, ready: true, failed: false, checkedAt: 1 };
     },
   });
-  const response = await route.fetch(new Request('http://local/api/dsh-plugin-zhouyi/version-check', {
+  const response = await route.fetch(new Request('http://local/api/dsh-plugin-zhouyi/version', {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"refresh":true}',
   }));
   assert.equal((await response.json()).ok, true);
   assert.deepEqual(received, { refresh: true });
-  const cached = await route.fetch(new Request('http://local/api/dsh-plugin-zhouyi/version-check', { method: 'POST', body: '{}' }));
+  const cached = await route.fetch(new Request('http://local/api/dsh-plugin-zhouyi/version', { method: 'POST', body: '{}' }));
   assert.equal((await cached.json()).ok, true);
   assert.deepEqual(received, { refresh: false });
 });
@@ -268,7 +268,7 @@ test('热更新后旧模块持有的路由委托给最近一次 apply 的版本�
     dispose() {},
   });
   assert.equal(disposed, 1, '旧服务在新 apply 时释放');
-  const response = await oldRoute.fetch(new Request('http://local/api/dsh-plugin-zhouyi/version-check', {
+  const response = await oldRoute.fetch(new Request('http://local/api/dsh-plugin-zhouyi/version', {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"refresh":true}',
   }));
   const envelope = await response.json();
