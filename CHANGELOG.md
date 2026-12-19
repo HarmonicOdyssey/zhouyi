@@ -2,6 +2,12 @@
 
 本文件记录 `dsh-plugin-zhouyi` 的用户可见变化。版本号遵循 [Semantic Versioning](https://semver.org/)。
 
+## [1.0.7] - 2026-12-20
+
+### Documentation
+
+- 补充热更新后的提示刷新说明：新版本加载后可刷新页面以重新挂载更新提示并立即向 Host 复查最新版本，无需重启 DSH。
+
 ## [1.0.6] - 2026-12-20
 
 ### Fixed
