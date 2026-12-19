@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 import { castHexagram } from './lib/casting.js';
 import { loadLibrary, resolveReading } from './lib/library.js';
 import { buildInterpretationPrompt, buildReceipt, normalizeQuestion, QUESTION_MAX_LENGTH } from './lib/prompt.js';
-import { createVersionService, registerVersionRoute } from './lib/version.js';
 
 export const name = 'zhouyi';
 export const inject = ['commands', 'tools'];
@@ -21,8 +20,6 @@ function errorText(error) {
  */
 export function apply(ctx) {
   const library = loadLibrary();
-  const versions = createVersionService();
-  registerVersionRoute(ctx, versions);
 
   const prepare = (rawQuestion) => {
     const question = normalizeQuestion(rawQuestion);

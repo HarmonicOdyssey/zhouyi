@@ -2,14 +2,14 @@
 
 一个 DeepSeek Harness（DSH）插件：用户提出一个问题后，以三枚铜钱法摇出本卦与变卦（若有），从插件自带的离线文本库查询六十四卦的白话卦辞、爻辞，再把「用户的问题 + 摇卦记录 + 本次相关的白话卦辞和爻辞」交给当前 DSH 会话正在使用的模型解读。
 
-只从白话卦辞、爻辞的义理出发，不使用天干地支、五行生克、六亲、纳甲、世应、神煞、互卦、错卦、综卦等资料，也不需要另外配置模型、API 密钥或联网查典。经文文本完全离线；只有检查插件新版本时会访问 npm 的公开版本信息。
+只从白话卦辞、爻辞的义理出发，不使用天干地支、五行生克、六亲、纳甲、世应、神煞、互卦、错卦、综卦等资料，也不需要另外配置模型、API 密钥或联网查典。经文文本完全离线，插件运行时不需要联网。
 
 ## 安装、检查更新与更新版本
 
 - GitHub 源码与 Release 仓库：[HarmonicOdyssey/zhouyi](https://github.com/HarmonicOdyssey/zhouyi)
 - npm 包：[dsh-plugin-zhouyi](https://www.npmjs.com/package/dsh-plugin-zhouyi)
 
-发布方式与 [dsh-context](https://github.com/bowenliang123/dsh-context) 相同：源码和发布流程托管在 GitHub，推送 `vX.Y.Z` 标签后由 GitHub Actions 自动测试并发布到 npm；DSH 从 npm 注册表安装、检查版本并执行更新。插件的更新提示只负责告知与导航，真正的下载、兼容性检查、替换与失败回滚由 DSH 插件管理器完成。
+发布方式与 [dsh-context](https://github.com/bowenliang123/dsh-context) 相同：源码和发布流程托管在 GitHub，推送 `vX.Y.Z` 标签后由 GitHub Actions 自动测试并发布到 npm；DSH 从 npm 注册表安装、检查版本并执行更新。版本检查与升级由 DSH 插件页内置功能负责，插件本身不添加独立的更新提示。
 
 ### 安装
 
@@ -29,15 +29,15 @@ dsh plugin --profile web add dsh-plugin-zhouyi
 
 ### 检查更新与升级
 
-1. **DSH 内置检查**：在 **插件** 页打开 **周易铜钱解卦**。DSH 的版本区块会查询 npm 并显示是否有新版本；有更新时点击 **更新**，DSH 会完成替换并在失败时恢复旧版本。
-2. **插件自己的提醒**：DSH 页面加载或刷新后，插件会请求已安装版本与 npm `latest` 比较（官方源优先，失败回退 npmmirror）。每次页面加载都会要求 Host 立即复查，同一页面停留期间成功结果缓存一小时、失败后退避重试。如果 npm 上有更新版本，输入框上方会出现一条居中的小提示：`周易铜钱解卦 · 更新 ↑ vX.Y.Z`。点击它直接打开 DSH 的该插件详情页，由该页的 **更新** 按钮完成升级；若当前界面不支持插件页导航，则回退打开 GitHub Releases 页面。
-3. **CLI 更新**：`dsh plugin --profile web update dsh-plugin-zhouyi@latest`。
+更新由 DSH 内置插件管理器负责。在 **插件** 页打开 **周易铜钱解卦**，DSH 的版本区块会查询 npm 并显示是否有新版本；有更新时点击 **更新**，DSH 会完成下载、替换并在失败时恢复旧版本。也可以在版本区点击 **重新检查**，或使用 CLI：
 
-更新成功后 DSH 会热加载新版本并保留启用状态。如果刚发布的新版本尚未出现在提示里，刷新页面或重新进入会话即可触发立即复查；也可以直接在插件页的版本区点击「重新检查」。同一页面若持续打开，成功结果最长缓存一小时。
+```sh
+dsh plugin --profile web update dsh-plugin-zhouyi@latest
+```
+
+本插件不再显示自定义的输入框更新提示，运行时不执行版本检查，也不注册本地 HTTP 路由。
 
 > 发布提示：npm 对首次发布或新版本可能先显示短暂的 `0.0.0-stage` 占位版本并在后台处理，通常几分钟内会把正式版本提升为 `latest`。请以 `npm view dsh-plugin-zhouyi version`、npm 包页面及 DSH 插件页版本区显示的 `latest` 为准。
-
-> 更新排查：若插件页能看到新版本但会话里的更新提示未出现，先确认当前安装来源是 npm 而不是本地链接，然后刷新 DSH 页面或重新进入会话；也可以直接在插件页版本区点击「重新检查」。热更新完成后刷新一次页面，还能让新的客户端提示代码立即挂载并向 Host 强制复查，无需重启 DSH。不要在插件尚未发布新版本时手动修改已安装的 `package.json`。
 
 ## 使用
 
@@ -87,15 +87,14 @@ dsh plugin --profile web add dsh-plugin-zhouyi
 
 ## 数据与隐私
 
-- 插件不收集、上传或保存任何用户数据或独立遥测。检查插件新版本时，DSH Host 会向 `registry.npmjs.org`（失败时回退 `registry.npmmirror.com`）发送只包含包名的匿名 GET 请求，读取 `dsh-plugin-zhouyi/latest` 的公开版本号；不发送问题、经文、会话内容或凭据。更新提示的浏览器半侧只向当前 DSH Host 的本地 `/api/dsh-plugin-zhouyi/version` 路由发请求。
-- 除上述版本检查外，插件不发起其他外部网络请求；经文查典完全离线。关停或卸载插件后，版本检查路由与浏览器提示随之移除。
+- 插件不收集、上传或保存任何用户数据或独立遥测，运行时也不发起任何网络请求；经文查典完全离线。DSH 插件页的版本检查与下载更新由 DSH 插件管理器完成，适用 DSH 自身的网络访问与隐私规则。
 - 使用 `/zhouyi` 时，摇卦记录、经文与你输入的问题会作为会话消息保存在当前 DSH 会话日志中，并随当前模型的正常请求发送给当前配置的模型提供方；其数据处理适用你现有的 DSH 与提供方设置。
 - 使用工具 `zhouyi_divination` 时，返回的白话文本会进入当前会话的工具调用记录，再由当前会话模型解读。
 - 模型调用使用当前会话已有的模型配置。插件没有额外的模型选择、密钥配置或计费路径。
 
 ## 停用、卸载与本地开发
 
-这是一个 Host + 轻量 Web 客户端提示的 DSH 组合包（无独立前端构建、无第三方 npm 依赖），支持 DSH `^0.3.0-rc.4` 与 Node.js 22+。
+这是一个纯 Host 的 DSH 插件（无独立前端、无构建步骤、无第三方 npm 依赖），支持 DSH `^0.3.0-rc.4` 与 Node.js 22+。
 
 - 停用或卸载：在 DSH 的插件管理界面关闭或移除 `dsh-plugin-zhouyi`。停用后 `/zhouyi` 命令和 `zhouyi_divination` 工具消失，已写入历史会话的消息仍保留在日志中，但不会自动再调用任何模型。
 - 本地开发：克隆仓库后，在 **插件 → 添加插件** 里选择本地目录即可链接源码；本地链接与 npm 安装是同名组合包，切换来源前需先卸载另一种副本。本地链接不会获得 DSH 的注册表更新能力。重新加载后，插件会重新校验 64 卦、384 条爻辞及用九/用六的完整性。
@@ -108,16 +107,14 @@ dsh plugin --profile web add dsh-plugin-zhouyi
 npm test
 ```
 
-测试覆盖：三钱取值的四象规则、六爻自下而上生成、动爻变卦、全部 64 卦二进制映射、静态文本完整性、有变卦/无变卦/六爻全动时的提示内容、解读提示不含其他术数资料，以及 npm 版本检查（缓存、镜像回退、并发合并、失败退避、SemVer 比较）、本地版本路由和浏览器更新提示的注册与回退。
+测试覆盖：三钱取值的四象规则、六爻自下而上生成、动爻变卦、全部 64 卦二进制映射、静态文本完整性、有变卦/无变卦/六爻全动时的提示内容，以及解读提示不含其他术数资料。
 
 主要文件：
 
 - `index.js`：DSH 插件入口，注册 `/zhouyi` 命令和 `zhouyi_divination` 工具。
-- `client.js`：浏览器半侧，仅在发现新版本时在输入框上方显示更新提示并打开 DSH 插件详情。
 - `lib/casting.js`：加密随机铜钱摇卦与动爻计算。
 - `lib/library.js`：静态文本加载、校验与二进制到卦的索引。
 - `lib/prompt.js`：问题校验、模型解读提示和命令回执。
-- `lib/version.js`：npm 最新版本检查、缓存/回退与本地 POST 版本路由。
 - `data/hexagrams.json`：离线白话卦辞、爻辞、用九与用六。
 
 ## 发布新版本
@@ -138,7 +135,7 @@ git push origin main v1.0.1
 - **npm Trusted Publishing（推荐，无需长期 token）**：在 npmjs.com 的 `dsh-plugin-zhouyi` 包设置中，把 GitHub 仓库 `HarmonicOdyssey/zhouyi`、工作流文件名 `publish.yml` 配置为受信任发布者。之后每次推送匹配版本的新标签都会自动发布。
 - **仓库 Secret `NPM_TOKEN`**：在 GitHub 仓库的 Actions secrets 中设置 npm Automation/Granular token。工作流检测到该 Secret 后会优先使用它。
 
-在配置好其中任意一种发布凭据之前，也可由拥有 npm 包权限的维护者在本机执行 `npm login` 后运行 `npm publish --access public` 完成首次发布（`prepublishOnly` 会先运行测试）。发布新版本后，DSH 内置的版本区与插件的更新提示都会读取 npm `latest` 并显示更新。GitHub Actions 的 [CI 工作流](.github/workflows/ci.yml)会在 Node.js 22 和 24 上运行测试。
+在配置好其中任意一种发布凭据之前，也可由拥有 npm 包权限的维护者在本机执行 `npm login` 后运行 `npm publish --access public` 完成首次发布（`prepublishOnly` 会先运行测试）。发布新版本后，DSH 内置的版本区会读取 npm `latest` 并显示更新。GitHub Actions 的 [CI 工作流](.github/workflows/ci.yml)会在 Node.js 22 和 24 上运行测试。
 
 ## 许可证
 

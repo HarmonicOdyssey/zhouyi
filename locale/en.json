@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Zhouyi coin divination",
-    "description": "Toss three coins to cast an original hexagram and, when moving lines appear, a changed hexagram. The plugin reads offline vernacular Chinese judgments and line texts and asks the model selected for the current DSH session to interpret your question from those texts alone. Use /zhouyi followed by your question, or ask the assistant in natural language to cast the coins. It does not use stems and branches, five phases, six relations, or other divination systems, and it needs no separate model or API key. Every call casts anew; readings are for reflection, not professional advice. The plugin checks npm for a newer version; when one is available it shows a compact pill above the composer that opens the DSH plugin page to update."
+    "description": "Toss three coins to cast an original hexagram and, when moving lines appear, a changed hexagram. The plugin reads offline vernacular Chinese judgments and line texts and asks the model selected for the current DSH session to interpret your question from those texts alone. Use /zhouyi followed by your question, or ask the assistant in natural language to cast the coins. It does not use stems and branches, five phases, six relations, or other divination systems, and it needs no separate model or API key. Every call casts anew; readings are for reflection, not professional advice."
   }
 }
