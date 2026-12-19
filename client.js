@@ -1,7 +1,7 @@
 /* global window, navigator, fetch */
 /**
  * Browser half: checks the npm-backed latest version through the local DSH route
- * and shows a compact update pill below the composer only when an update exists.
+ * and shows a compact update pill above the composer only when an update exists.
  * Clicking it opens this bundle's DSH plugin page, where DSH performs the update.
  */
 window.__ModuleLoader__.load({
@@ -102,7 +102,8 @@ window.__ModuleLoader__.load({
           width: 'max-content',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '4px auto 0',
+          alignSelf: 'center',
+          margin: '0 auto',
           padding: '3px 10px',
           borderRadius: '999px',
           border: '1px solid var(--dsw-alias-border-l2)',
@@ -124,10 +125,10 @@ window.__ModuleLoader__.load({
       inject: ['slots'],
       apply(ctx) {
         const UpdatePill = () => h(ZhouyiUpdatePill, { ctx });
-        ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
-          name: 'conversation.composer.dock',
+        ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({
+          name: 'conversation.input.dock',
           id: 'zhouyi-update-pill',
-          order: 80,
+          order: -10,
         }, UpdatePill));
       },
     };

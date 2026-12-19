@@ -53,13 +53,14 @@ test('仅在发现新版本时渲染主题兼容的更新入口，点击打开�
       return undefined;
     },
     slots: {
-      inject(name, callback) { assert.equal(name, 'conversation.composer.dock'); callback(); },
+      inject(name, callback) { assert.equal(name, 'conversation.input.dock'); callback(); },
       register(options, component) { registered = { options, component }; return () => {}; },
     },
   };
   module.apply(ctx);
-  assert.equal(registered.options.name, 'conversation.composer.dock');
+  assert.equal(registered.options.name, 'conversation.input.dock');
   assert.equal(registered.options.id, 'zhouyi-update-pill');
+  assert.equal(registered.options.order, -10);
   assert.equal(typeof registered.component, 'function');
 
   // useState(null)：没有可用更新时内层组件不渲染任何内容。
@@ -77,6 +78,7 @@ test('仅在发现新版本时渲染主题兼容的更新入口，点击打开�
   assert.match(anchor.props.style.border, /--dsw-alias-border-l2/);
   assert.match(anchor.props.style.background, /--dsw-alias-bg-layer-1/);
   assert.match(anchor.props.style.color, /--dsw-alias-label-primary/);
+  assert.equal(anchor.props.style.alignSelf, 'center');
   assert.equal(anchor.props.href, 'https://github.com/HarmonicOdyssey/zhouyi/releases/latest');
   let prevented = false;
   anchor.props.onClick({ preventDefault() { prevented = true; } });
