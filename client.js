@@ -10,7 +10,7 @@ window.__ModuleLoader__.load({
     const React = require('react');
     const h = React.createElement;
     const PACKAGE_NAME = 'dsh-plugin-zhouyi';
-    const VERSION_ROUTE = 'api/dsh-plugin-zhouyi/version';
+    const VERSION_ROUTE = 'api/dsh-plugin-zhouyi/version-check';
     const CACHE_TTL_MS = 60 * 60 * 1000;
     const RETRY_MS = 30 * 1000;
     const RELEASES_URL = 'https://github.com/HarmonicOdyssey/zhouyi/releases/latest';
