@@ -35,6 +35,8 @@ dsh plugin --profile web add dsh-plugin-zhouyi
 
 更新成功后 DSH 会热加载新版本并保留启用状态。如果刚发布的新版本尚未出现在提示里，最长等待一个缓存周期（约一小时），或在插件页重新打开、刷新版本区即可立即检查。
 
+> 发布提示：npm 对首次发布或新版本可能先显示短暂的 `0.0.0-stage` 占位版本并在后台处理，通常几分钟内会把正式版本提升为 `latest`。请以 `npm view dsh-plugin-zhouyi version`、npm 包页面及 DSH 插件页版本区显示的 `latest` 为准。
+
 ## 使用
 
 ### 斜杠命令（直接出解读）

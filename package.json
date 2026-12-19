@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-zhouyi",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "三枚铜钱摇卦，查阅离线白话卦辞与爻辞，并由当前 DSH 模型仅依经文解读。",
   "license": "MIT",
   "author": "HarmonicOdyssey",

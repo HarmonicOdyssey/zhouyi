@@ -2,6 +2,12 @@
 
 本文件记录 `dsh-plugin-zhouyi` 的用户可见变化。版本号遵循 [Semantic Versioning](https://semver.org/)。
 
+## [1.0.3] - 2026-12-20
+
+### Documentation
+
+- 补充 npm 首次发布后的短暂 staged 处理说明，提醒以 `latest` 标签和插件页版本区为准。
+
 ## [1.0.2] - 2026-12-20
 
 ### Fixed
